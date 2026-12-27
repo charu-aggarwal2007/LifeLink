@@ -66,10 +66,10 @@ export function LandingPage({
   }
 
   const metrics = stats?.network_metrics || {
-    donors_display: 14835,
-    requests_fulfilled_display: 9415,
-    blood_banks_display: 128,
-    lives_supported_display: 28691,
+    donors_display: 0,
+    requests_fulfilled_display: 0,
+    blood_banks_display: 0,
+    lives_supported_display: 0,
   };
 
   return (
@@ -115,15 +115,7 @@ export function LandingPage({
 
       {/* Hero Section */}
       <section className="relative bg-white border-b border-surface-border overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.35]"
-          style={{
-            backgroundImage:
-              'radial-gradient(#E6E8EC 1px, transparent 1px)',
-            backgroundSize: '24px 24px',
-          }}
-        />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-22 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -131,15 +123,15 @@ export function LandingPage({
             className="lg:col-span-6 space-y-6"
           >
             <Badge className="bg-crimson-50 text-crimson-700 border-crimson-200 px-3 py-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-crimson-600 animate-pulse" />
-              Real-Time Verified Blood Network
+              <span className="w-1.5 h-1.5 rounded-full bg-crimson-600" />
+              Live Blood Bank &amp; Ambulance Network
             </Badge>
-            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-ink tracking-[-0.035em] leading-[1.08]">
-              Every Drop Has the Power to{' '}
-              <span className="text-crimson-600">Save a Life.</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-ink tracking-[-0.03em] leading-[1.09]">
+              Find Blood and Emergency Help{' '}
+              <span className="text-crimson-600">When It Matters.</span>
             </h1>
-            <p className="text-[17px] text-ink-secondary leading-relaxed max-w-xl">
-              LifeLink unites verified blood banks, hospitals, patients, emergency ambulances, and voluntary donors on one precision healthcare platform — turning urgent searches into life-saving matches in minutes.
+            <p className="text-[16.5px] text-ink-secondary leading-relaxed max-w-xl">
+              Check live stock across verified blood banks, connect with nearby donors, dispatch an ambulance (108/112), and track urgent blood requests in one place.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Button size="lg" icon={Search} onClick={onSearchBlood}>
@@ -183,16 +175,13 @@ export function LandingPage({
             className="lg:col-span-6"
           >
             <div className="relative bg-surface rounded-3xl border border-surface-border p-4 sm:p-6 shadow-modal">
-              {/* Top Window Chrome */}
               <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-crimson-500" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-sage-600" />
-                  <span className="ml-2 text-xs font-semibold text-ink-muted">Live Network Inventory</span>
+                <div>
+                  <div className="text-sm font-bold text-ink">Current Blood Stock</div>
+                  <div className="text-[11px] text-ink-muted">Updated from connected hospital banks</div>
                 </div>
                 <Badge className="bg-sage-50 text-sage-700 border-sage-100 text-[11px]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-sage-600" /> Synced Live
+                  {stats?.total_units_available ?? 420} total units
                 </Badge>
               </div>
 
@@ -278,10 +267,10 @@ export function LandingPage({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
         <div className="bg-white rounded-2xl border border-surface-border shadow-card grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-surface-border">
           {[
-            { label: 'Registered Donors', value: metrics.donors_display, suffix: '+', icon: Users },
-            { label: 'Blood Requests Fulfilled', value: metrics.requests_fulfilled_display, suffix: '+', icon: CheckCircle2 },
+            { label: 'Registered Donors', value: metrics.donors_display, suffix: '', icon: Users },
+            { label: 'Requests Fulfilled', value: metrics.requests_fulfilled_display, suffix: '', icon: CheckCircle2 },
             { label: 'Partner Blood Banks', value: metrics.blood_banks_display, suffix: '', icon: Building2 },
-            { label: 'Lives Supported', value: metrics.lives_supported_display, suffix: '+', icon: Heart },
+            { label: 'Lives Supported', value: metrics.lives_supported_display, suffix: '', icon: Heart },
           ].map((stat) => {
             const Icon = stat.icon;
             return (
@@ -311,7 +300,7 @@ export function LandingPage({
             How LifeLink Works
           </h2>
           <p className="text-sm sm:text-base text-ink-secondary mt-3">
-            Designed to remove friction during critical moments — from verified discovery to certificate delivery.
+            Three steps from searching blood stock to matching a donor or blood bank.
           </p>
         </div>
 
@@ -582,10 +571,10 @@ export function LandingPage({
           <div className="lg:col-span-5 space-y-5">
             <div className="text-xs font-bold uppercase tracking-[0.18em] text-crimson-600">Contact & Support</div>
             <h2 className="text-3xl font-extrabold text-ink tracking-tight">
-              We’re here around the clock.
+              Support when you need it.
             </h2>
             <p className="text-sm text-ink-secondary leading-relaxed">
-              Partner hospital onboarding, blood drive coordination, or urgent transfusion help — reach our medical support desk anytime.
+              Reach out for hospital onboarding, blood drive coordination, or technical help with the platform.
             </p>
             <div className="space-y-3 pt-2 text-sm text-ink-secondary">
               <div className="flex items-center gap-3">
@@ -642,7 +631,7 @@ export function LandingPage({
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-white/10 text-xs text-white/50 flex flex-col sm:flex-row justify-between gap-2">
           <span>© 2026 LifeLink. All rights reserved.</span>
-          <span>Built with React, Tailwind CSS, Express & SQLite</span>
+          <span>Emergency Helplines: 108 (Ambulance) • 112 (Unified)</span>
         </div>
       </footer>
     </div>

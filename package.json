@@ -2,7 +2,7 @@
   "name": "lifelink",
   "private": true,
   "version": "1.0.0",
-  "description": "LifeLink – Donate Blood, Save Lives. Full-stack Blood Bank & Emergency Response Platform.",
+  "description": "LifeLink blood bank management and emergency ambulance response app.",
   "type": "module",
   "scripts": {
     "dev": "vite",

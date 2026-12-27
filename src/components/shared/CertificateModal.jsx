@@ -68,7 +68,7 @@ export function CertificateModal({ open, onClose, donation }) {
 
         <div className="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-6 text-xs text-ink-muted">
           <div>
-            <div className="font-semibold text-ink">Dr. Ananya Deshmukh</div>
+            <div className="font-semibold text-ink">Dr. Sunita Kulkarni</div>
             <div>Chief Medical Director, LifeLink Network</div>
           </div>
           <div className="sm:text-right">

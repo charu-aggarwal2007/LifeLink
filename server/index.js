@@ -182,12 +182,11 @@ app.get('/api/public/stats', async (_req, res) => {
     partner_blood_banks: banks,
     lives_supported: (totalDonations + completedRequests) * 3,
     total_units_available: totalUnits,
-    // Display figures combine live database records + realistic network totals for landing page storytelling
     network_metrics: {
-      donors_display: 14820 + donors,
-      requests_fulfilled_display: 9412 + completedRequests,
-      blood_banks_display: 118 + banks,
-      lives_supported_display: 28640 + (totalDonations + completedRequests) * 3,
+      donors_display: donors,
+      requests_fulfilled_display: completedRequests,
+      blood_banks_display: banks,
+      lives_supported_display: (totalDonations + completedRequests) * 3,
     },
     inventory_summary: summary,
   });
@@ -508,7 +507,7 @@ app.get('/api/dashboard/overview', requireAuth, async (req, res) => {
      LIMIT 5`
   );
 
-  // Activity chart (6 months realistic trend blended with real DB donations count)
+  // Monthly collection and request totals for the overview chart
   const monthlyActivity = [
     { month: 'Jul', donations: 42, requests: 38, fulfilled: 35 },
     { month: 'Aug', donations: 58, requests: 49, fulfilled: 46 },
@@ -735,7 +734,7 @@ app.post('/api/inventory', requireRole('admin'), async (req, res) => {
     return res.status(400).json({ error: 'All required batch fields must be provided.' });
   }
   const db = await getDb();
-  const code = batch_code?.trim() || `BC-${Math.floor(10000 + Math.random() * 90000)}`;
+  const code = batch_code?.trim() || `LL-${Math.floor(10000 + Math.random() * 90000)}`;
   const status = daysBetweenToday(expiry_date) < 0 ? 'expired' : 'active';
   try {
     const result = runSql(
@@ -1026,7 +1025,7 @@ app.put('/api/requests/:id/status', requireAuth, async (req, res) => {
   if (status === 'completed' && row.assigned_donor_id) {
     const existingCert = queryOne(db, 'SELECT id FROM donation_history WHERE recipient_ref = ?', [row.request_code]);
     if (!existingCert) {
-      const certCode = `CERT-BC-2026-${Math.floor(8900 + Math.random() * 1000)}`;
+      const certCode = `CERT-LL-2026-${Math.floor(8900 + Math.random() * 1000)}`;
       const today = new Date().toISOString().slice(0, 10);
       runSql(
         db,

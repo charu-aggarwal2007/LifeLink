@@ -97,26 +97,26 @@ export const FAQS = [
 
 export const TESTIMONIALS = [
   {
-    name: 'Dr. Kavita Sundaram',
-    role: 'Chief Medical Officer, Apollo Blood Centre',
-    quote: 'LifeLink cut our emergency O-Negative sourcing time from nearly four hours to under 25 minutes. The inventory expiry alerts alone prevent critical wastage.',
+    name: 'Dr. Rekha Krishnan',
+    role: 'Transfusion Officer, Apollo Blood Centre',
+    quote: 'Having expiry dates and stock thresholds in one place saved our team from calling five other banks manually whenever O-Negative ran low.',
   },
   {
-    name: 'Rohan Kulkarni',
-    role: 'Verified O+ Donor • 8 Donations',
-    quote: 'Instead of random group messages, I get notified only when someone nearby genuinely needs my blood type. The digital certificates and eligibility tracking make giving effortless.',
+    name: 'Harshvardhan Patil',
+    role: 'Regular O+ Donor (8 donations)',
+    quote: 'I like getting notified only when my blood group is actually needed nearby, instead of forwarding random messages on WhatsApp groups.',
   },
   {
-    name: 'Meera Nair',
-    role: 'Patient Family Member, Mumbai',
-    quote: 'During my son’s emergency surgery, LifeLink clearly showed verified hospital stock and matched us with two donors within minutes. It truly saved us in a terrifying moment.',
+    name: 'Nisha Menon',
+    role: 'Patient Family, Mumbai',
+    quote: 'When we needed urgent blood during surgery, being able to see which hospital bank had stock and directly call 108 or message donors made a huge difference.',
   },
 ];
 
 export const DEMO_ACCOUNTS = [
-  { role: 'admin', label: 'Admin', email: 'admin@lifelink.org', pass: 'Admin@123', desc: 'Dr. Ananya Deshmukh' },
-  { role: 'donor', label: 'Donor', email: 'donor@lifelink.org', pass: 'Donor@123', desc: 'Rohan Kulkarni (O+)' },
-  { role: 'patient', label: 'Patient', email: 'patient@lifelink.org', pass: 'Patient@123', desc: 'Meera Nair (A-)' },
+  { role: 'admin', label: 'Admin', email: 'admin@lifelink.org', pass: 'Admin@123', desc: 'Dr. Sunita Kulkarni' },
+  { role: 'donor', label: 'Donor', email: 'donor@lifelink.org', pass: 'Donor@123', desc: 'Harshvardhan Patil (O+)' },
+  { role: 'patient', label: 'Patient', email: 'patient@lifelink.org', pass: 'Patient@123', desc: 'Nisha Menon (A-)' },
 ];
 
 export const EMERGENCY_HELPLINES = [
@@ -128,10 +128,10 @@ export const EMERGENCY_HELPLINES = [
 ];
 
 export const AMBULANCE_TYPES = [
-  { id: 'ALS', label: 'ALS — Advanced Life Support', desc: 'Ventilator, cardiac monitor & paramedic', eta: '8–12 min' },
-  { id: 'BLS', label: 'BLS — Basic Life Support', desc: 'Oxygen, stretcher & EMT crew', eta: '6–10 min' },
-  { id: 'Cardiac', label: 'Cardiac / ICU Mobile', desc: 'Critical trauma & defibrillator care', eta: '10–14 min' },
-  { id: 'BloodCourier', label: 'Blood Transport Express', desc: 'Cold-chain unit courier to hospital', eta: '12–18 min' },
+  { id: 'ALS', label: 'ALS: Advanced Life Support', desc: 'Ventilator, cardiac monitor & paramedic', eta: '8-12 min' },
+  { id: 'BLS', label: 'BLS: Basic Life Support', desc: 'Oxygen, stretcher & EMT crew', eta: '6-10 min' },
+  { id: 'Cardiac', label: 'Cardiac / ICU Mobile', desc: 'Critical trauma & defibrillator care', eta: '10-14 min' },
+  { id: 'BloodCourier', label: 'Blood Transport Express', desc: 'Cold-chain unit courier to hospital', eta: '12-18 min' },
 ];
 
 export const DISPATCH_STATUS_META = {

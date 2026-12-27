@@ -1,49 +1,49 @@
-# LifeLink — Donate Blood, Save Lives
+# LifeLink
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/charu-aggarwal2007/LifeLink)
 
-A full-stack, responsive Blood Bank Management Platform connecting **donors**, **patients**, **hospitals**, and **verified blood banks** on a single modern interface.
+LifeLink is a full-stack blood bank management and emergency ambulance response web application built to connect donors, patients, hospitals, and verified blood banks on one platform.
+
+![LifeLink Dashboard](docs/screenshots/dashboard.png)
+
+## Features
+- **Public portal:** Live blood group availability, eligibility checker, FAQ, and contact form.
+- **Role-based accounts:** Donor, Patient, and Admin logins with email/mobile OTP verification and password reset flows (codes shown in-app for local testing).
+- **Find Blood:** Filter by blood group, city, hospital, or source, with verified blood bank stock clearly separated from individual donor listings.
+- **Blood Inventory:** Cards for all 8 blood groups, batch expiry tracking, low-stock/expired alerts, and admin batch management.
+- **Blood Requests:** 5-step request wizard, status tracking (`Pending`, `Approved`, `Donor Found`, `Completed`, `Cancelled`), and donor accept/decline controls.
+- **Nearby Blood Banks:** Interactive Leaflet / OpenStreetMap map with stock popups and directions links.
+- **Call Ambulance & Emergency Hub:** Quick-dial `108` / `112` / `102` / `104` buttons, ambulance dispatch logging (`ALS`, `BLS`, `Cardiac`, `BloodCourier`), and admin dispatch tracking.
+- **Donation History & Certificates:** Auto-generated printable donation certificates.
+- **Admin Console:** Supply-vs-demand charts, donor verification, blood bank CRUD, inquiry inbox, and CSV exports.
 
 ## Tech Stack
-- **Frontend**: React 18, Vite, Tailwind CSS, Framer Motion, Lucide React, Recharts, Leaflet (OpenStreetMap)
-- **Backend**: Node.js, Express.js
-- **Database**: Persistent SQLite (`sql.js` — zero native build tools required) + included `supabase/schema.sql` PostgreSQL migration schema
-- **Auth**: Salted `scrypt` password hashing, HMAC-SHA256 JWT tokens, RBAC (`donor`, `patient`, `admin`), OTP verification & password reset flows
+- Frontend: React 18, Vite, Tailwind CSS, Framer Motion, Lucide React, Recharts, Leaflet
+- Backend: Node.js + Express + SQLite (`sql.js`) for local/Codespaces runs
+- Optional shared hosting port: PHP 8 + MySQL (`infinityfree-deploy/`)
+- Optional Postgres schema: `supabase/schema.sql`
 
-## Demo Accounts (One-Click in Sign In Modal)
+## Demo Accounts
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| **Admin** | `admin@lifelink.org` | `Admin@123` |
-| **Donor** | `donor@lifelink.org` | `Donor@123` |
-| **Patient** | `patient@lifelink.org` | `Patient@123` |
+| Admin | `admin@lifelink.org` | `Admin@123` |
+| Donor | `donor@lifelink.org` | `Donor@123` |
+| Patient | `patient@lifelink.org` | `Patient@123` |
 
-## Quick Start
+## Running Locally
 ```bash
-# Install dependencies
 npm install
-
-# Build frontend & run full-stack server (serves UI + API on port 3001)
+node server/seed.js --force
 npm run build
 npm start
+```
+Then open `http://localhost:3001`.
 
-# OR run frontend dev server + backend API together
+For development with hot reload:
+```bash
 npm run dev:full
 ```
+*(API runs on port `3001`, Vite dev server on `5173`.)*
 
-Open **http://localhost:3001** (production) or **http://localhost:5173** (dev mode).
-
-To reset and re-seed the sample database:
-```bash
-node server/seed.js --force
-```
-
-## Key Features
-- **Public Landing Page**: Live network inventory stats, eligibility checker, awareness section, testimonials, FAQ, and working contact form
-- **Authentication**: Sign up (Donor/Patient), Sign in, email/mobile OTP verification, forgot/reset password, and role-based dashboards
-- **Find Blood**: Visual blood group cards, city/hospital/source filters, clear distinction between Verified Blood Bank Inventory and Individual Donor listings, and in-app messaging
-- **Blood Inventory**: All 8 blood group cards with capacity bars, low-stock & expiring/expired batch alerts, charts, and Admin batch management
-- **Blood Requests**: Guided 5-step request wizard, status tracking (`Pending`, `Approved`, `Donor Found`, `Completed`, `Cancelled`), donor Accept/Reject actions, and emergency broadcasts
-- **Nearby Blood Banks**: Interactive Leaflet / OpenStreetMap map synchronized with live stock counts and directions links
-- **Call Ambulance & Emergency Hub**: Direct one-tap emergency helplines (`108`, `102`, `112`, `104`), live ambulance dispatch requests (`ALS`, `BLS`, `Cardiac/Neonatal`, `Blood Courier Express`) persisted to SQLite, ETA tracking, universal `O-` donor shortcut, and Admin dispatch management
-- **Donation History & Certificates**: Printable/PDF digital Appreciation Certificate generated automatically upon completed donations
-- **Admin Console**: KPIs, supply-vs-demand & status analytics charts, donor verification, blood bank CRUD, inquiry inbox, and CSV report exports
+## Deploying on InfinityFree
+See [infinityfree-deploy/INFINITYFREE_SETUP.md](infinityfree-deploy/INFINITYFREE_SETUP.md) for the PHP + MySQL setup steps and `lifelink_mysql.sql` import file.

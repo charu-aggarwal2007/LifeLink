@@ -278,10 +278,10 @@ if ($method === 'GET' && $route === '/public/stats') {
         'lives_supported'      => ($donationsUnits + $completed) * 3,
         'total_units_available'=> $totalUnits,
         'network_metrics'      => [
-            'donors_display'              => 14820 + $donors,
-            'requests_fulfilled_display'  => 9412 + $completed,
-            'blood_banks_display'         => 118 + $banks,
-            'lives_supported_display'     => 28640 + ($donationsUnits + $completed) * 3,
+            'donors_display'              => $donors,
+            'requests_fulfilled_display'  => $completed,
+            'blood_banks_display'         => $banks,
+            'lives_supported_display'     => ($donationsUnits + $completed) * 3,
         ],
         'inventory_summary'    => $inv['summary'],
     ]);
@@ -620,7 +620,7 @@ if ($method === 'POST' && $route === '/inventory') {
     $col = (string)($body['collection_date'] ?? '');
     $exp = (string)($body['expiry_date'] ?? '');
     if (!$hospId || !$bg || !$units || !$col || !$exp) respond(['error' => 'All required batch fields must be provided.'], 400);
-    $code = trim((string)($body['batch_code'] ?? '')) ?: ('BC-' . random_int(10000, 99999));
+    $code = trim((string)($body['batch_code'] ?? '')) ?: ('LL-' . random_int(10000, 99999));
     $status = daysBetweenToday($exp) < 0 ? 'expired' : 'active';
     try {
         $db->prepare('INSERT INTO blood_inventory (hospital_id, blood_group, units, batch_code, collection_date, expiry_date, status, notes) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
