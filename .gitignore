@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment & secrets
+.env
+.env.*
+infinityfree-deploy/htdocs/api/config.php
+infinityfree-deploy/lifelink-infinityfree-htdocs.zip
+
+# Local SQLite database (regenerated via: npm run seed)
+server/data/*.sqlite
+server/data/*.sqlite-*
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
