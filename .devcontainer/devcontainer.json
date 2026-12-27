@@ -1,0 +1,26 @@
+{
+  "name": "LifeLink — Blood Bank & Emergency Response",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [3001],
+  "portsAttributes": {
+    "3001": {
+      "label": "LifeLink App & API",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "postCreateCommand": "npm install && node server/seed.js --force && npm run build",
+  "postStartCommand": "npm start",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "bradlc.vscode-tailwindcss",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "editor.tabSize": 2,
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

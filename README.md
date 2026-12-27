@@ -1,5 +1,7 @@
 # LifeLink — Donate Blood, Save Lives
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/charu-aggarwal2007/LifeLink)
+
 A full-stack, responsive Blood Bank Management Platform connecting **donors**, **patients**, **hospitals**, and **verified blood banks** on a single modern interface.
 
 ## Tech Stack
